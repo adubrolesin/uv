@@ -74,13 +74,15 @@ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use uv_threads::initialize_rayon_once;
 
 mod archive;
+mod codec;
 mod seek;
 
+pub(crate) use archive::ExtractedEntry;
 pub(crate) use archive::directory_tree_from_extracted;
 #[cfg(unix)]
 pub(crate) use archive::make_executable;
-pub use archive::{ArchiveDigest, HashedFile, UnhashedFile};
-pub(crate) use archive::{ExtractedEntry, UnzipOutput};
+pub use archive::{ArchiveDigest, HashedFile, UnhashedFile, UnzipOutput};
+pub(crate) use codec::unzip_codec;
 pub(crate) use seek::{unzip, unzip_and_hash};
 
 // Read repeatedly until the whole buffer is full, similar to `read_exact`. But if EOF is

@@ -11,7 +11,7 @@ const BASE36_ALPHABET: &[u8; 36] = b"0123456789abcdefghijklmnopqrstuvwxyz";
 const BASE36_RADIX: u16 = 36;
 
 /// Files extracted with or without content hashes.
-pub(crate) enum UnzipOutput {
+pub enum UnzipOutput {
     Unhashed(Vec<UnhashedFile>),
     Hashed {
         files: Vec<HashedFile>,
@@ -234,7 +234,7 @@ fn hash_executable_paths(files: &[HashedFile]) -> blake3::Hash {
 }
 
 /// Format a sanitized archive path with platform-independent separators.
-fn digest_path(path: &SanitizedArchivePath) -> String {
+pub(super) fn digest_path(path: &SanitizedArchivePath) -> String {
     let mut normalized = String::new();
     for component in path.as_path() {
         if !normalized.is_empty() {
